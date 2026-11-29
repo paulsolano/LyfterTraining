@@ -1,0 +1,44 @@
+# Ejercicio extra: Diseño de base de datos
+
+## Preguntas reflexivas
+
+## ¿Cada factura debe tener relación con un usuario, o puede existir una 
+factura sin cuenta?
+
+R/ Cada factura debe tener relación con un usuario ya que si queda la factura
+sin usuario no se sabría a quien esta identificada la factura y no se podría
+cobrar a algún usuario.
+Además user.id quedó como obligatorio, asi la base de datos impide que haya 
+una factura sin usuario
+
+## ¿Necesita una tabla intermedia? ¿Por qué?
+
+R/ No, no hace falta porque la relación es uno a muchos (1:N): un usuario
+tiene muchas facturas y cada factura pertenece a un solo usuario. Se resueleve
+con una llave foránea en user_id en Invoices. La tabla intermedia solo hace
+falta en relaciones muchos a muchos (N:N).
+
+## Ahora se relaciona mediante el id del usuario, ¿es necesario mantener 
+el correo del usuario como en el ejercicio anterior?
+
+R/ Ya no es necesario porque el correo se obtiene por medio del user_id. Ahora
+se mantiene como único en Users.
+
+## ¿Una reseña puede existir sin un producto o sin un usuario?
+
+R/ No. Una reseña siempre pertenece a un usuario (quien la escribe) y a un
+producto (quien la recibe). En el modelo, `user_id` y `product_id` en Reviews
+son llaves foráneas obligatorias (not null), por lo que la base de datos no
+permite crear una reseña sin alguno de los dos. Las relaciones son 1:N: un
+usuario puede escribir muchas reseñas y un producto puede tener muchas reseñas.
+
+## ¿Cada factura debe tener exactamente un método de pago, o podría haber 
+más de uno?
+
+R/ Exactamente puede tener uno. En el modelo, `payment_method_id` es una llave 
+foránea obligatoria (not null) en Invoices, por lo que cada factura apunta a un 
+solo método de pago. La relación es 1:N: un método de pago puede usarse en muchas
+facturas, pero cada factura tiene uno solo. Si se necesitara permitir varios
+métodos de pago por factura (por ejemplo, pagos en split), la relación sería
+N:N y haría falta una tabla intermedia.
+
